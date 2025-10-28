@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Esmoris - Diseñador Web HTML</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3a6ea5;
+            --secondary-color: #2c3e50;
+            --accent-color: #c19a6b;
+            --light-color: #f8f5f0;
+            --beige-light: #f5f2eb;
+            --beige-medium: #e8dfd2;
+            --beige-dark: #d4c4b0;
+            --dark-color: #333;
+            --success-color: #2ecc71;
+            --text-color: #555;
+            --transition: all 0.3s ease;
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Montserrat', sans-serif;
+            --accent-font: 'Roboto', sans-serif;
+        }
+
+        body {
+            font-family: var(--body-font);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--heading-font);
+            font-weight: 600;
+        }
+
+        /* Navegación */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-image-container {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-image-container::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--beige-light) 0%, var(--beige-medium) 70%, var(--beige-dark) 100%);
+            border-radius: 50%;
+            z-index: -1;
+            box-shadow: 0 0 20px rgba(193, 154, 107, 0.3);
+        }
+
+        .logo-image {
+            height: 50px;
+            z-index: 1;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-family: var(--heading-font);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-family: var(--accent-font);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            margin-left: 2rem;
+        }
+
+        .language-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-family: var(--accent-font);
+        }
+
+        .language-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--beige-light) 0%, var(--beige-medium) 100%);
+            padding: 120px 5% 80px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(193, 154, 107, 0.1)" stroke-width="0.5"/></svg>');
+            background-size: 100px 100px;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-logo {
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-logo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo-container::before {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, var(--beige-light) 0%, var(--beige-medium) 70%, var(--beige-dark) 100%);
+            border-radius: 50%;
+            z-index: -1;
+            box-shadow: 0 0 30px rgba(193, 154, 107, 0.4);
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 20px rgba(193, 154, 107, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(193, 154, 107, 0.5);
+            }
+        }
+
+        .hero-logo-image {
+            height: 80px;
+            z-index: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            animation: fadeInUp 1s ease;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+            font-family: var(--accent-font);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2a5a8a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(58, 110, 165, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Sección de Servicios */
+        .services {
+            padding: 100px 5%;
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .service-card p {
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Portfolio */
+        .portfolio {
+            padding: 100px 5%;
+            background-color: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            background-color: var(--beige-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem;
+            text-align: center;
+            min-height: 320px;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(58, 110, 165, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 2rem;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-overlay p {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .portfolio-overlay .btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+        }
+
+        .portfolio-icon {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .portfolio-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .portfolio-item p {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* Contacto */
+        .contact {
+            padding: 100px 5%;
+            background-color: var(--light-color);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info p {
+            margin-bottom: 2.5rem;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .contact-details {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail i {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-right: 1.2rem;
+            width: 30px;
+        }
+
+        .contact-detail span {
+            font-size: 1.1rem;
+            font-family: var(--accent-font);
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-family: var(--accent-font);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--accent-font);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(193, 154, 107, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-message {
+            padding: 15px;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            display: none;
+            font-family: var(--accent-font);
+        }
+
+        .form-message.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        .form-message.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 2.5rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            margin: 0 12px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            font-family: var(--accent-font);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100vh);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .language-selector {
+                margin-top: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-container">
+                    <div class="logo-image-container">
+                        <img src="https://z-cdn-media.chatglm.cn/files/b4d01b1d-a7fb-4d27-9dbd-3298f79d9e5b_Black%20Grey%20Classic%20Minimalist%20Elegant%20Personal%20Monogram%20Logo.png?auth_key=1793215787-93ed631ae1604867ad98dbc09e2e9f84-0-3d1043c2c408c18b3bc8cca6f0ced549" alt="Jose Esmoris Logo" class="logo-image">
+                    </div>
+                    <span class="logo-text">Jose Esmoris</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a></li>
+                <li><a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a></li>
+                <li><a href="#portfolio" data-es="Portfolio" data-en="Portfolio">Portfolio</a></li>
+                <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+                <li class="language-selector">
+                    <button class="language-btn active" data-lang="es">ES</button>
+                    <button class="language-btn" data-lang="en">EN</button>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="hero-logo-container">
+                    <img src="https://z-cdn-media.chatglm.cn/files/b4d01b1d-a7fb-4d27-9dbd-3298f79d9e5b_Black%20Grey%20Classic%20Minimalist%20Elegant%20Personal%20Monogram%20Logo.png?auth_key=1793215787-93ed631ae1604867ad98dbc09e2e9f84-0-3d1043c2c408c18b3bc8cca6f0ced549" alt="Jose Esmoris Logo" class="hero-logo-image">
+                </div>
+            </div>
+            <h1 data-es="Jose Esmoris" data-en="Jose Esmoris">Jose Esmoris</h1>
+            <p data-es="Soy Jose Esmoris, diseñador web especializado en páginas HTML simples, modernas y funcionales. Entrego la mayoría de mis proyectos en el mismo día del pedido, combinando rapidez y calidad profesional. Creo sitios ideales para emprendimientos, portafolios o pequeñas empresas, adaptados a celulares y con diseños claros, atractivos y listos para usar." 
+               data-en="I'm Jose Esmoris, a web designer specializing in simple, modern and functional HTML pages. I deliver most of my projects on the same day of the order, combining speed and professional quality. I create ideal sites for startups, portfolios or small businesses, adapted to mobile devices with clear, attractive and ready-to-use designs.">
+                Soy Jose Esmoris, diseñador web especializado en páginas HTML simples, modernas y funcionales. Entrego la mayoría de mis proyectos en el mismo día del pedido, combinando rapidez y calidad profesional. Creo sitios ideales para emprendimientos, portafolios o pequeñas empresas, adaptados a celulares y con diseños claros, atractivos y listos para usar.
+            </p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn btn-primary" data-es="Ver mi trabajo" data-en="See my work">Ver mi trabajo</a>
+                <a href="#contacto" class="btn btn-outline" data-es="Contactarme" data-en="Contact me">Contactarme</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-es="Mis Servicios HTML" data-en="My HTML Services">Mis Servicios HTML</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 data-es="HTML Puro y Simple" data-en="Pure and Simple HTML">HTML Puro y Simple</h3>
+                    <p data-es="Creo páginas HTML limpias y semánticas, sin dependencias complejas. Código optimizado para máxima velocidad y compatibilidad con todos los navegadores." 
+                       data-en="I create clean and semantic HTML pages, without complex dependencies. Optimized code for maximum speed and compatibility with all browsers.">
+                        Creo páginas HTML limpias y semánticas, sin dependencias complejas. Código optimizado para máxima velocidad y compatibilidad con todos los navegadores.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-es="Diseño Adaptado" data-en="Responsive Design">Diseño Adaptado</h3>
+                    <p data-es="Todos mis sitios están perfectamente adaptados para móviles, tablets y escritorio. Tu web se verá impecable en cualquier dispositivo con CSS responsive." 
+                       data-en="All my sites are perfectly adapted for mobiles, tablets and desktop. Your website will look impeccable on any device with responsive CSS.">
+                        Todos mis sitios están perfectamente adaptados para móviles, tablets y escritorio. Tu web se verá impecable en cualquier dispositivo con CSS responsive.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 data-es="Entrega Rápida" data-en="Fast Delivery">Entrega Rápida</h3>
+                    <p data-es="La mayoría de mis proyectos HTML se entregan el mismo día del pedido. Optimizo cada paso del proceso para garantizar resultados sin demoras." 
+                       data-en="Most of my HTML projects are delivered on the same day of the order. I optimize every step of the process to guarantee results without delays.">
+                        La mayoría de mis proyectos HTML se entregan el mismo día del pedido. Optimizo cada paso del proceso para garantizar resultados sin demoras.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-es="Mis Proyectos HTML" data-en="My HTML Projects">Mis Proyectos HTML</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 data-es="Tienda Online Simple" data-en="Simple Online Store">Tienda Online Simple</h3>
+                    <p data-es="Página HTML estática para mostrar productos con diseño limpio y funcional." 
+                       data-en="Static HTML page to display products with clean and functional design.">
+                        Página HTML estática para mostrar productos con diseño limpio y funcional.
+                    </p>
+                    <a href="https://joseesmoris.github.io/tienda-simple/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Tienda Online Simple" data-en="Simple Online Store">Tienda Online Simple</h3>
+                        <p data-es="Página HTML estática para mostrar productos con diseño limpio y funcional." 
+                           data-en="Static HTML page to display products with clean and functional design.">
+                            Página HTML estática para mostrar productos con diseño limpio y funcional.
+                        </p>
+                        <a href="https://joseesmoris.github.io/tienda-simple/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 data-es="Portfolio Personal" data-en="Personal Portfolio">Portfolio Personal</h3>
+                    <p data-es="Sitio HTML de una sola página para mostrar trabajos de forma profesional." 
+                       data-en="Single-page HTML site to showcase work professionally.">
+                        Sitio HTML de una sola página para mostrar trabajos de forma profesional.
+                    </p>
+                    <a href="https://joseesmoris.github.io/portfolio-creativo/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Portfolio Personal" data-en="Personal Portfolio">Portfolio Personal</h3>
+                        <p data-es="Sitio HTML de una sola página para mostrar trabajos de forma profesional." 
+                           data-en="Single-page HTML site to showcase work professionally.">
+                            Sitio HTML de una sola página para mostrar trabajos de forma profesional.
+                        </p>
+                        <a href="https://joseesmoris.github.io/portfolio-creativo/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 data-es="Sitio Corporativo" data-en="Corporate Site">Sitio Corporativo</h3>
+                    <p data-es="Página HTML institucional con información de empresa y servicios." 
+                       data-en="Institutional HTML page with company information and services.">
+                        Página HTML institucional con información de empresa y servicios.
+                    </p>
+                    <a href="https://joseesmoris.github.io/sitio-corporativo/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Sitio Corporativo" data-en="Corporate Site">Sitio Corporativo</h3>
+                        <p data-es="Página HTML institucional con información de empresa y servicios." 
+                           data-en="Institutional HTML page with company information and services.">
+                            Página HTML institucional con información de empresa y servicios.
+                        </p>
+                        <a href="https://joseesmoris.github.io/sitio-corporativo/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-blog"></i>
+                    </div>
+                    <h3 data-es="Blog Personal" data-en="Personal Blog">Blog Personal</h3>
+                    <p data-es="Plantilla HTML para blog con diseño limpio y fácil de navegar." 
+                       data-en="HTML template for blog with clean design and easy navigation.">
+                        Plantilla HTML para blog con diseño limpio y fácil de navegar.
+                    </p>
+                    <a href="https://joseesmoris.github.io/blog-simple/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Blog Personal" data-en="Personal Blog">Blog Personal</h3>
+                        <p data-es="Plantilla HTML para blog con diseño limpio y fácil de navegar." 
+                           data-en="HTML template for blog with clean design and easy navigation.">
+                            Plantilla HTML para blog con diseño limpio y fácil de navegar.
+                        </p>
+                        <a href="https://joseesmoris.github.io/blog-simple/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 data-es="Restaurante" data-en="Restaurant">Restaurante</h3>
+                    <p data-es="Página HTML con menú interactivo y sección de reservas." 
+                       data-en="HTML page with interactive menu and reservation section.">
+                        Página HTML con menú interactivo y sección de reservas.
+                    </p>
+                    <a href="https://joseesmoris.github.io/restaurante/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Restaurante" data-en="Restaurant">Restaurante</h3>
+                        <p data-es="Página HTML con menú interactivo y sección de reservas." 
+                           data-en="HTML page with interactive menu and reservation section.">
+                            Página HTML con menú interactivo y sección de reservas.
+                        </p>
+                        <a href="https://joseesmoris.github.io/restaurante/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 data-es="Sitio Educativo" data-en="Educational Site">Sitio Educativo</h3>
+                    <p data-es="Página HTML para institución educativa con información de cursos." 
+                       data-en="HTML page for educational institution with course information.">
+                        Página HTML para institución educativa con información de cursos.
+                    </p>
+                    <a href="https://joseesmoris.github.io/sitio-educativo/" target="_blank" class="btn btn-outline" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    <div class="portfolio-overlay">
+                        <h3 data-es="Sitio Educativo" data-en="Educational Site">Sitio Educativo</h3>
+                        <p data-es="Página HTML para institución educativa con información de cursos." 
+                           data-en="HTML page for educational institution with course information.">
+                            Página HTML para institución educativa con información de cursos.
+                        </p>
+                        <a href="https://joseesmoris.github.io/sitio-educativo/" target="_blank" class="btn btn-primary" data-es="Ver proyecto" data-en="View project">Ver proyecto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-es="Hablemos de tu proyecto HTML" data-en="Let's talk about your HTML project">Hablemos de tu proyecto HTML</h3>
+                    <p data-es="Estoy listo para crear la página HTML perfecta para tu emprendimiento. Contáctame y comenzaremos a trabajar juntos hoy mismo." 
+                       data-en="I'm ready to create the perfect HTML page for your venture. Contact me and we'll start working together today.">
+                        Estoy listo para crear la página HTML perfecta para tu emprendimiento. Contáctame y comenzaremos a trabajar juntos hoy mismo.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>joseesmoris2@gmail.com</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>+598 97 834 662</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-es="Montevideo, Uruguay" data-en="Montevideo, Uruguay">Montevideo, Uruguay</span>
+                        </div>
+                    </div>
+                    <!-- Espacio reservado para futuros enlaces a sitios de trabajo online -->
+                    <div class="social-links" id="work-links">
+                        <!-- Los enlaces a sitios de trabajo se agregarán aquí cuando me los indiques -->
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <div class="form-message" id="formMessage"></div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-es="Nombre" data-en="Name">Nombre</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-es="Email" data-en="Email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-es="Asunto" data-en="Subject">Asunto</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-es="Mensaje" data-en="Message">Mensaje</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <!-- Espacio reservado para futuros enlaces a sitios de trabajo online -->
+        <div class="social-links" id="footer-work-links">
+            <!-- Los enlaces a sitios de trabajo se agregarán aquí cuando me los indiques -->
+        </div>
+        <div class="footer-bottom">
+            <p data-es="&copy; 2023 Jose Esmoris - Diseñador Web HTML. Todos los derechos reservados." 
+               data-en="&copy; 2023 Jose Esmoris - HTML Web Designer. All rights reserved.">
+                &copy; 2023 Jose Esmoris - Diseñador Web HTML. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/59897834662?text=Hola%20Jose,%20estoy%20interesado%20en%20tus%20servicios%20de%20diseño%20web%20HTML" class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Funcionalidad de idioma
+        const langButtons = document.querySelectorAll('.language-btn');
+        const currentLang = localStorage.getItem('lang') || 'es';
+        
+        // Establecer idioma inicial
+        document.documentElement.lang = currentLang;
+        document.querySelector(`.language-btn[data-lang="${currentLang}"]`).classList.add('active');
+        document.querySelector(`.language-btn[data-lang="${currentLang === 'es' ? 'en' : 'es'}"]`).classList.remove('active');
+        
+        // Cambiar idioma
+        langButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                // Actualizar botones activos
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Guardar preferencia
+                localStorage.setItem('lang', lang);
+                document.documentElement.lang = lang;
+                
+                // Actualizar texto en la página
+                document.querySelectorAll('[data-es]').forEach(element => {
+                    const text = element.getAttribute(`data-${lang}`);
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = text;
+                    } else {
+                        element.textContent = text;
+                    }
+                });
+                
+                // Actualizar atributos de placeholder para inputs
+                document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(input => {
+                    const label = document.querySelector(`label[for="${input.id}"]`);
+                    if (label) {
+                        const placeholderText = label.getAttribute(`data-${lang}`);
+                        input.placeholder = placeholderText;
+                    }
+                });
+            });
+        });
+        
+        // Aplicar idioma guardado al cargar
+        if (currentLang === 'en') {
+            document.querySelector('.language-btn[data-lang="en"]').click();
+        }
+
+        // Menú móvil
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Cambiar estilo del header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Formulario de contacto - Enviar a Gmail
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('formMessage');
+            const currentLang = localStorage.getItem('lang') || 'es';
+            
+            // Mensajes según el idioma
+            const messages = {
+                es: {
+                    sending: 'Enviando mensaje...',
+                    success: '¡Abriendo tu cliente de correo para enviar el mensaje!',
+                    error: 'Error al preparar el mensaje. Por favor, inténtalo de nuevo.'
+                },
+                en: {
+                    sending: 'Sending message...',
+                    success: 'Opening your email client to send the message!',
+                    error: 'Error preparing the message. Please try again.'
+                }
+            };
+            
+            // Obtener datos del formulario
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Preparar mensaje para Gmail
+            const gmailSubject = encodeURIComponent(`Contacto desde Web: ${subject}`);
+            const gmailBody = encodeURIComponent(
+                `Has recibido un nuevo mensaje desde tu sitio web:\n\n` +
+                `Nombre: ${name}\n` +
+                `Email: ${email}\n` +
+                `Asunto: ${subject}\n\n` +
+                `Mensaje:\n${message}`
+            );
+            
+            // Mostrar mensaje de envío
+            formMessage.textContent = messages[currentLang].sending;
+            formMessage.className = 'form-message';
+            formMessage.style.display = 'block';
+            
+            // Abrir cliente de correo con el mensaje prellenado
+            setTimeout(() => {
+                window.location.href = `mailto:joseesmoris2@gmail.com?subject=${gmailSubject}&body=${gmailBody}`;
+                
+                formMessage.textContent = messages[currentLang].success;
+                formMessage.className = 'form-message success';
+                this.reset();
+                
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }, 1000);
+        });
+
+        // Animación de elementos al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animar
+        document.querySelectorAll('.service-card, .portfolio-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
